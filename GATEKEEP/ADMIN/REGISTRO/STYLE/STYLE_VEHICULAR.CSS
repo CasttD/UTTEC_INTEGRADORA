@@ -1,0 +1,252 @@
+/* --- RESET GENERAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+/* --- CONTENEDOR DEL FORMULARIO --- */
+.container-form {
+    width: 100%;
+}
+
+/* --- FORMULARIO --- */
+.form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.form h3 {
+    font-size: 36px;
+    color: #1f1f1f;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form p {
+    font-size: 16px;
+    color: #3f3f3f;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+label {
+    font-size: 15px;
+    color: #3f3f3f;
+    margin-bottom: 6px;
+    display: block;
+    font-weight: 500;
+}
+
+.box,
+select {
+    border: none;
+    background-color: #f1f1f1;
+    padding: 12px;
+    border-radius: 25px;
+    margin-bottom: 15px;
+    outline: none;
+    width: 100%;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.box:focus,
+select:focus {
+    background-color: #e7ebff;
+    border: 1px solid #3460ff;
+}
+
+/* --- DISTRIBUCIÓN DEL FORMULARIO --- */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group,
+.form-group-full {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group-full {
+    margin-bottom: 20px;
+}
+
+/* --- BOTÓN --- */
+.submit {
+    background-color: rgb(52, 96, 255);
+    border: 0;
+    padding: 15px;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 25px;
+    width: 100%;
+    margin: 25px auto 0 auto;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    font-weight: 600;
+}
+
+.submit:hover {
+    background-color: #274de0;
+}
+
+.submit:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+/* --- MENSAJES Y ERRORES --- */
+.error {
+    color: #d32f2f;
+    font-size: 12px;
+    margin-top: -10px;
+    margin-bottom: 5px;
+    min-height: 18px;
+}
+
+#mensaje-general {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 500;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* --- ESTADOS DE LOS CAMPOS --- */
+.box:invalid:not(:focus):not(:placeholder-shown) {
+    border: 1px solid #d32f2f;
+}
+
+.box:valid:not(:focus):not(:placeholder-shown) {
+    border: 1px solid #4CAF50;
+}
+
+/* --- MENSAJE DE CARGA --- */
+#cargando {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    color: #666;
+}
+
+/* --- ERROR DE CARGA --- */
+.error-carga {
+    text-align: center;
+    padding: 40px;
+    color: #d32f2f;
+}
+
+.error-carga h3 {
+    margin-bottom: 10px;
+}
+
+.error-carga button {
+    background-color: #3460ff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.error-carga button:hover {
+    background-color: #274de0;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1050px) {
+    .form-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .card {
+        padding: 1.5rem;
+    }
+    
+    .form h3 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main {
+        margin-left: 0;
+    }
+    
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.mobile-open {
+        transform: translateX(0);
+        width: 220px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .content {
+        padding: 1rem;
+    }
+    
+    .card {
+        padding: 1rem;
+        border-radius: 15px;
+    }
+    
+    .form h3 {
+        font-size: 24px;
+    }
+    
+    .form p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar {
+        padding: 0 1rem;
+    }
+    
+    .topbar h1 {
+        font-size: 0.9rem;
+    }
+    
+    .content {
+        padding: 0.5rem;
+    }
+    
+    .box, select {
+        padding: 10px;
+    }
+    
+    .submit {
+        padding: 12px;
+    }
+}
+
+/* --- ANIMACIONES --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container-form {
+    animation: fadeIn 0.5s ease-out;
+}
